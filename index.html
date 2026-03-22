@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pop & K-Drama Interactive Experience</title>
+    <!-- Tailwind CSS for rapid styling and mobile-first design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for that cute, modern aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styles & Fonts */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Prevent scrollbars from particles */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+        }
+
+        /* Animated Background Gradient */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* Neon Text Glow */
+        .neon-text {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8), 
+                         0 0 15px #ff66b2, 
+                         0 0 25px #ff66b2;
+        }
+
+        /* Smooth Page Transitions */
+        .page-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: translateY(20px);
+        }
+
+        .page-container.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Floating Particles (Hearts & Sparkles) */
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 0;
+            font-size: 1.5rem;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Runaway Button Specifics */
+        #btn-no {
+            transition: left 0.3s ease-out, top 0.3s ease-out;
+        }
+
+        /* Custom Toast Notification */
+        #toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff4785;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Selectable Cards (Page 2) */
+        .select-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .select-card.selected {
+            background: rgba(255, 102, 178, 0.4);
+            border-color: #ff66b2;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 102, 178, 0.5);
+        }
+    </style>
+</head>
+<body class="w-full h-screen relative">
+
+    <!-- Particle Container -->
+    <div id="particles" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Background Music Player (Hidden) -->
+    <!-- You can replace this src with any aesthetic Lofi/Kpop instrumental link -->
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/iah4o6.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button onclick="toggleMusic()" id="music-btn" class="fixed top-4 right-4 z-50 glass-panel p-3 rounded-full hover:scale-110 transition duration-300 text-xl shadow-lg">
+        🎵
+    </button>
+
+    <!-- Custom Alert / Toast -->
+    <div id="toast">Wrong answer 😂 Try again</div>
+
+    <!-- ================= PAGE 0 (Birthday Intro) ================= -->
+    <div id="page0" class="page-container active z-10 px-4">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-lg w-full text-center">
+            <div class="text-7xl mb-6 animate-bounce">🎂</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 neon-text">Happy Birthday Ovyaaa!</h1>
+            <p class="text-lg font-semibold text-gray-800 mb-8 bg-white/30 p-5 rounded-2xl shadow-sm italic">
+                A special birthday gift from my side to my pure South Indian friend hehe! 🌴✨💖
+            </p>
+            <button onclick="goToPage(1)" class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-10 py-4 rounded-full font-bold shadow-xl hover:shadow-pink-400/50 hover:scale-105 transition-all duration-300 text-lg">
+                Open Gift 🎁
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div id="page1" class="page-container z-10 px-4">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-lg w-full text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-8 neon-text">Do you accept that I am greater than you?</h1>
+            <div class="flex justify-center gap-6 relative h-16 items-center mt-4">
+                <button onclick="goToPage(2)" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-pink-400/50 hover:scale-105 transition-all duration-300">
+                    YES 💖
+                </button>
+                <button id="btn-no" class="bg-white text-pink-500 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-50 border border-pink-200 z-20">
+                    NO 😒
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div id="page2" class="page-container z-10 px-4">
+        <div class="glass-panel p-6 md:p-10 rounded-3xl max-w-xl w-full">
+            
+            <!-- Question 1 -->
+            <div class="mb-8 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Whom do you like more?</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="selectCard(this)" class="select-card glass-panel p-3 rounded-xl border border-transparent text-center font-semibold text-gray-700 hover:bg-white/40">Wonu 🦊</div>
+                    <div onclick="selectCard(this)" class="select-card glass-panel p-3 rounded-xl border border-transparent text-center font-semibold text-gray-700 hover:bg-white/40">Eliza 🌸</div>
+                    <div onclick="selectCard(this)" class="select-card glass-panel p-3 rounded-xl border border-transparent text-center font-semibold text-gray-700 hover:bg-white/40">PEEKAY 👽</div>
+                    <div onclick="selectCard(this)" class="select-card glass-panel p-3 rounded-xl border border-transparent text-center font-semibold text-gray-700 hover:bg-white/40">Messi ⚽</div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="text-center border-t border-white/30 pt-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Do you accept that you're lesbian?</h2>
+                <div class="flex justify-center gap-4">
+                    <button onclick="goToPage(3)" class="bg-gradient-to-r from-blue-400 to-indigo-400 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-blue-400/50 hover:scale-105 transition-all duration-300">
+                        YES 😍
+                    </button>
+                    <button onclick="showToast()" class="bg-white text-blue-500 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-50 border border-blue-200 transition-all duration-300 hover:scale-105">
+                        NO 🙅‍♀️
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3 ================= -->
+    <div id="page3" class="page-container z-10 px-4">
+        <div class="glass-panel p-6 md:p-10 rounded-3xl max-w-2xl w-full text-center max-h-[90vh] overflow-y-auto">
+            
+            <h2 class="text-3xl font-bold neon-text mb-6">Let's Be Real For A Second...</h2>
+            
+            <!-- 100-word Friendly Roast -->
+            <p class="text-gray-800 text-lg leading-relaxed mb-8 bg-white/30 p-5 rounded-2xl italic shadow-sm">
+                "You are such a nonchalant, idc, iddgaf type person 😂 and I really like that about you… especially when dogs (Wonu, Eliza, Peekay, Messi) bark at you and you just don't care 😭💖"
+            </p>
+
+            <!-- Animated Image Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <!-- Image Placeholders (Replace src with your actual image URLs) -->
+                <div class="overflow-hidden rounded-2xl shadow-lg border-2 border-white/50 bg-pink-100">
+                    <img src="https://files.catbox.moe/3le60m.JPG" alt="Aesthetic 1" class="w-full h-32 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg border-2 border-white/50 bg-purple-100">
+                    <img src="https://files.catbox.moe/57wnl7.JPG" alt="Aesthetic 2" class="w-full h-32 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg border-2 border-white/50 bg-blue-100 col-span-2 md:col-span-1">
+                    <img src="https://files.catbox.moe/unsct0.png" alt="Aesthetic 3" class="w-full h-32 object-cover hover:scale-110 transition duration-500">
+                </div>
+            </div>
+
+            <button onclick="goToPage(4)" class="bg-gradient-to-r from-purple-400 to-pink-500 text-white px-10 py-3 rounded-full font-bold shadow-xl hover:shadow-purple-400/50 hover:scale-105 transition-all duration-300">
+                Next 👉
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ================= PAGE 4 ================= -->
+    <div id="page4" class="page-container z-10 px-4">
+        <div class="glass-panel p-10 md:p-14 rounded-3xl max-w-lg w-full text-center">
+            
+            <div class="text-6xl mb-6 animate-bounce">🎀</div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Okay fine...</h1>
+            <p class="text-xl text-gray-700 mb-10">You survived till the end 💖</p>
+            
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="inline-block bg-gradient-to-r from-pink-500 to-rose-400 text-white px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(244,63,94,0.5)] hover:shadow-[0_0_30px_rgba(244,63,94,0.8)] hover:-translate-y-1 transition-all duration-300">
+                Final Surprise 🎁
+            </a>
+
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- Particle System (Floating Hearts/Sparkles) ---
+        const emojis = ['💖', '✨', '🌸', '🦋', '💫'];
+        const particlesContainer = document.getElementById('particles');
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Randomize position, size, and animation duration
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = (Math.random() * 1.5 + 0.5) + 'rem';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4 to 7 seconds
+            
+            particlesContainer.appendChild(particle);
+
+            // Remove particle after animation ends to prevent memory leaks
+            setTimeout(() => {
+                particle.remove();
+            }, 7000);
+        }
+        // Generate a new particle every 400ms
+        setInterval(createParticle, 400);
+
+        // --- Navigation Logic ---
+        function goToPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show target page
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        // --- Runaway Button Logic (Page 1) ---
+        const noBtn = document.getElementById('btn-no');
+
+        function moveButton() {
+            // Get viewport dimensions
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            // Calculate random positions
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            // Apply absolute positioning to move freely on screen
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Trigger movement on both mouse hover and touch (mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent accidental clicks during touch
+            moveButton();
+        });
+
+        // --- Custom Toast / Alert (Page 2) ---
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            // Remove toast after 2.5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // --- Selectable Cards Logic (Page 2) ---
+        function selectCard(element) {
+            // Remove 'selected' class from siblings
+            const siblings = element.parentElement.children;
+            for(let sib of siblings) {
+                sib.classList.remove('selected');
+            }
+            // Add to clicked element
+            element.classList.add('selected');
+        }
+
+        // --- Background Music Toggle ---
+        let isPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+
+        // Lower volume for subtlety
+        bgMusic.volume = 0.3;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = '🔇';
+            } else {
+                bgMusic.play().catch(error => {
+                    console.log("Audio play failed:", error);
+                });
+                musicBtn.innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
